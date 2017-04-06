@@ -1,5 +1,5 @@
 The idea is to start using Gradle and Maven instead of ant. 
-We have gradle.build files under GNS and gigapaxos. 
+We now have gradle.build files under GNS and gigapaxos. 
 The initial implementation is designed to provide the exact same functionality as our build.xml.
 
 Gradle has a java plugin with it's own conventions, but our conventions are different so some of what is
@@ -13,7 +13,7 @@ What is currently done in both GNS and gigapaxos is:
 - fat jar creation, copying jars to standard location, symbolic linking
 - fetching gpServer and friends
 - publishing jar archives locally
-- integration with travis (and running the tests that travis runs)
+- integration with travis (and running the tests that travis runs) - travis.yml has been updated to use the gradle wrapper instead of ant
 
 What remains to be done in both systems is translating remaining tests (as necessary), and translating tasks for compile_eclipse in GNS, javadoc, revision, major, minor.
 
