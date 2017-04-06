@@ -3,7 +3,7 @@ We now have gradle.build files under GNS and gigapaxos.
 The initial implementation is designed to provide the exact same functionality as our build.xml.
 
 Gradle has a java plugin with it's own conventions, but our conventions are different so some of what is
-in the gradle.build is extra code to confirm to our conventions.
+in the gradle.build is extra code to conform to our conventions.
 
 For info on the gradle java plugin see <https://docs.gradle.org/current/userguide/tutorial_java_projects.html>
 
