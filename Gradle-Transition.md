@@ -9,11 +9,11 @@ For info on the gradle java plugin see <https://docs.gradle.org/current/userguid
 
 What is currently done in both GNS and gigapaxos is:
 
--dependencies - Maven manages you library dependencies so you don't need to manually maintain 'lib' directories
--fat jar creation, copy jars to standard location, symbolic linking
--fetching gpServer and friends
--publishing jar archives locally
--integration with travis (and running the tests that travis runs)
+- dependencies - Maven manages you library dependencies so you don't need to manually maintain 'lib' directories
+- fat jar creation, copy jars to standard location, symbolic linking
+- fetching gpServer and friends
+- publishing jar archives locally
+- integration with travis (and running the tests that travis runs)
 
 What remains to be done in both systems is translating more tests, and translating tasks for compile_eclipse in GNS, javadoc, revision, major, minor.
 
