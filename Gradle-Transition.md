@@ -9,15 +9,15 @@ For info on the gradle java plugin see <https://docs.gradle.org/current/userguid
 
 What is currently done in both GNS and gigapaxos is:
 
-- dependencies - Maven manages you library dependencies so you don't need to manually maintain 'lib' directories
-- fat jar creation, copy jars to standard location, symbolic linking
+- dependencies - Maven manages your library dependencies so you don't need to manually maintain 'lib' directories
+- fat jar creation, copying jars to standard location, symbolic linking
 - fetching gpServer and friends
 - publishing jar archives locally
 - integration with travis (and running the tests that travis runs)
 
-What remains to be done in both systems is translating more tests, and translating tasks for compile_eclipse in GNS, javadoc, revision, major, minor.
+What remains to be done in both systems is translating remaining tests (as necessary), and translating tasks for compile_eclipse in GNS, javadoc, revision, major, minor.
 
-Also to be done is publishing gigapaxos and GNS jars to some remote repository. You'll notice that GNS is still using local gigapaxos jar. This is because travis won't be able to find gigapaxos until it's somewhere other than you local maven.
+Also to be done is publishing gigapaxos and GNS jars to some remote repository. You'll notice that GNS is still using local gigapaxos jar. This is because travis won't be able to find gigapaxos until it's somewhere other than your local maven.
 
 Once the transition is done and everything is ported we should be able to remove the 'lib' directory and the build.xml file.
 
