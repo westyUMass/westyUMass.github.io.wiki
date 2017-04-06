@@ -23,4 +23,4 @@ Once the transition is done and everything is ported we should be able to remove
 
 **Question: How to import into Eclipse? I currently use import from build.xml.**
 
-This page describes a an Eclipse plugin: <https://marketplace.eclipse.org/content/buildship-gradle-integration>
+This page describes an Eclipse plugin: <https://marketplace.eclipse.org/content/buildship-gradle-integration>
