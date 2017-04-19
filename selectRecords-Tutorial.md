@@ -14,108 +14,117 @@ Then we can run the example code like this:
 
 `bin/gpClient.sh edu.umass.cs.gnsclient.examples.SelectRecordsExample`
 
-You will see output that looks like this:
+This will generate some output which we will annotate below.
 
-        +++++++++++++++++++++++++++
-        QUERY:
-        {"$and": [
-            {"~geoLocation": {"$geoIntersects": {"$geometry": {
-                "coordinates": [[
-                    [
-                        -96.01,
-                        33.635
-                    ],
-                    [
-                        -98.08,
-                        33.635
-                    ],
-                    [
-                        -98.08,
-                        31.854
-                    ],
-                    [
-                        -96.01,
-                        31.854
-                    ],
-                    [
-                        -96.01,
-                        33.635
-                    ]
-                ]],
-                "type": "Polygon"
-            }}}},
-            {"~age": {
-                "$gt": 30,
-                "$lt": 50
-            }},
-            {"~preference": {"$eq": "Long"}}
-        ]}
-        RESULT:
-        [
-            {
-                "_GUID": "53F85CE118F75DA81D5DC9F8CF6A38D6443CA640",
-                "geoLocation": [
-                    -97.21327570761004,
-                    32.20378802208789
+    +++++++++++++++++++++++++++ <- this indicates that we are creating "user" records
+
+This is the query that we are using in the selectRecords call:
+
+    QUERY:
+    {"$and": [
+        {"~geoLocation": {"$geoIntersects": {"$geometry": {
+            "coordinates": [[
+                [
+                    -96.01,
+                    33.635
                 ],
-                "preference": "Long",
-                "age": 31
-            },
-            {
-                "_GUID": "54A26A9B3467F4E836F14E72A9101FE6BCB3C037",
-                "geoLocation": [
-                    -97.46767790716731,
-                    33.44804345242069
+                [
+                    -98.08,
+                    33.635
                 ],
-                "preference": "Long",
-                "age": 46
-            },
-            {
-                "_GUID": "3DC2AE878703C71E39D52F443F1A1471D492C906",
-                "geoLocation": [
-                    -96.88789571243329,
-                    32.37507121089972
+                [
+                    -98.08,
+                    31.854
                 ],
-                "preference": "Long",
-                "age": 49
-            },
-            {
-                "_GUID": "7F08B346950EFFF9BB528F67F523EE9B6E4D183A",
-                "geoLocation": [
-                    -96.32954027300605,
-                    32.4040513651631
+                [
+                    -96.01,
+                    31.854
                 ],
-                "preference": "Long",
-                "age": 33
-            },
-            {
-                "_GUID": "EA49A775639B4E4FCA8E013AF3937C842976C0FD",
-                "geoLocation": [
-                    -96.07901671351469,
-                    33.146024090330194
-                ],
-                "preference": "Long",
-                "age": 48
-            },
-            {
-                "_GUID": "14E1C4C097D011B3199E6F81B2B6170FA941CC51",
-                "geoLocation": [
-                    -98.04361530358779,
-                    32.48429204089113
-                ],
-                "preference": "Long",
-                "age": 44
-            },
-            {
-                "_GUID": "661708AD3C0C3828C124D5FBE68C513B800AD717",
-                "geoLocation": [
-                    -96.70608851454563,
-                    32.08334920779856
-                ],
-                "preference": "Long",
-                "age": 36
-            }
-        ]
+                [
+                    -96.01,
+                    33.635
+                ]
+            ]],
+            "type": "Polygon"
+        }}}},
+        {"~age": {
+            "$gt": 30,
+            "$lt": 50
+        }},
+        {"~preference": {"$eq": "Long"}}
+    ]}
+
+This is the result of the query. You will notice that it returns 
+the result as a JSON array of JSON objects. In addition to the usual
+fields each returned object also includes a special
+_GUID field that is the GUID of the record.
+
+    RESULT:
+    [
+        {
+            "_GUID": "53F85CE118F75DA81D5DC9F8CF6A38D6443CA640",
+            "geoLocation": [
+                -97.21327570761004,
+                32.20378802208789
+            ],
+            "preference": "Long",
+            "age": 31
+        },
+        {
+            "_GUID": "54A26A9B3467F4E836F14E72A9101FE6BCB3C037",
+            "geoLocation": [
+                -97.46767790716731,
+                33.44804345242069
+            ],
+            "preference": "Long",
+            "age": 46
+        },
+        {
+            "_GUID": "3DC2AE878703C71E39D52F443F1A1471D492C906",
+            "geoLocation": [
+                -96.88789571243329,
+                32.37507121089972
+            ],
+            "preference": "Long",
+            "age": 49
+        },
+        {
+            "_GUID": "7F08B346950EFFF9BB528F67F523EE9B6E4D183A",
+            "geoLocation": [
+                -96.32954027300605,
+                32.4040513651631
+            ],
+            "preference": "Long",
+            "age": 33
+        },
+        {
+            "_GUID": "EA49A775639B4E4FCA8E013AF3937C842976C0FD",
+            "geoLocation": [
+                -96.07901671351469,
+                33.146024090330194
+            ],
+            "preference": "Long",
+            "age": 48
+        },
+        {
+            "_GUID": "14E1C4C097D011B3199E6F81B2B6170FA941CC51",
+            "geoLocation": [
+                -98.04361530358779,
+                32.48429204089113
+            ],
+            "preference": "Long",
+            "age": 44
+        },
+        {
+            "_GUID": "661708AD3C0C3828C124D5FBE68C513B800AD717",
+            "geoLocation": [
+                -96.70608851454563,
+                32.08334920779856
+            ],
+            "preference": "Long",
+            "age": 36
+        }
+    ]
 
 ### Code Example
 The full code for this example can be found in edu.umass.cs.gnsclient.examples.SelectRecordsExample, but we'll be including snippets below. Here is the first part of the main method including some inline documentation:
