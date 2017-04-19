@@ -2,13 +2,13 @@ This page describes the general query syntax support by GNS.
 
 ### Introduction
 
-The GNS database can be queried using a general syntax which is very similar to the syntax supported by [MongoDB(http://www.mongodb.org) with some
+The GNS database can be queried using a general syntax which is very similar to the syntax supported by [MongoDB](http://www.mongodb.org) with some
 small differences.
 
 ### Return value
 
 The results of the query are returned as a JSON formatted array containing JSON Objects (or GUIDs for the older
-select methods). See [[http://www.json.org http://www.json.org]] or [[http://en.wikipedia.org/wiki/JSON the JSON wikipedia entry]] for details on JSON.
+select methods). See http://www.json.org or [[http://en.wikipedia.org/wiki/JSON the JSON wikipedia entry]] for details on JSON.
 
 ### Syntax
 
