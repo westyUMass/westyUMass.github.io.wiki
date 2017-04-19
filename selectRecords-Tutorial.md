@@ -134,7 +134,7 @@ _GUID field that is the GUID of the record.
     ]
 
 ### Code Example
-The full code for this example can be found in edu.umass.cs.gnsclient.examples.SelectRecordsExample, but we will be including snippets below. Here is the first part of the main method including some inline documentation:
+The full code for this example can be found in [edu.umass.cs.gnsclient.examples.SelectRecordsExample](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/examples/SelectRecordsExample.java), but we will be including snippets below. Here is the first part of the main method including some inline documentation:
 
     // Create the client
     client = new GNSClient();
