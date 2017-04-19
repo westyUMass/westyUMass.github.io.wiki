@@ -30,7 +30,7 @@ Return records where the hometown field is the value whoville.
 
  `String query = "~hometown":"whoville"`
 
-Note that in the above example the field could also have as a value an array that contains an element which is the string "whoville" and this query would match that as well. See [MongoDB query and array for an element](https://docs.mongodb.com/manual/tutorial/query-arrays/#query-an-array-for-an-element).
+Note that in the above example the field could also have as a value an array that contains an element which is the string "whoville" and this query would match that as well. See [MongoDB query an array for an element](https://docs.mongodb.com/manual/tutorial/query-arrays/#query-an-array-for-an-element).
 
 #### Return all the records using a comparison operator
 
