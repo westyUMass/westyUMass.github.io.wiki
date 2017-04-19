@@ -22,7 +22,8 @@ Next you will see the query that we are using in the selectRecords call.
 The query is looking for records that intersect with a polygon and
 have the values specified for the "age" and "preference" fields. Note that
 it looks a lot like a mongoDB query, except that the field names are prefixed 
-with a tilde("~").
+with a tilde("~"). We've also added back the open and closing brackets which are
+optional.
 
     QUERY:
     {"$and": [
