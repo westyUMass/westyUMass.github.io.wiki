@@ -1,0 +1,1 @@
+This tutorial covers using the [selectRecords client method](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/client/GNSCommand.java#L1632) to retrieve records from the GNS. 
