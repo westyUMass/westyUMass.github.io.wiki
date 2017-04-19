@@ -8,12 +8,12 @@ small differences.
 ### Return value
 
 The results of the query are returned as a JSON formatted array containing JSON Objects (or GUIDs for the older
-select methods). See http://www.json.org or [[http://en.wikipedia.org/wiki/JSON the JSON wikipedia entry]] for details on JSON.
+select methods). See json.org(http://www.json.org) or [the JSON wikipedia entry](http://en.wikipedia.org/wiki/JSON) for details on JSON.
 
 ### Syntax
 
-The syntax for the query part of a select method is similar to that used for the '''criteria''' part of the [[http://docs.mongodb.org/manual/reference/method/db.collection.find/ find method in Mongodb]].
-See also the [[http://docs.mongodb.org/manual//reference/operator/query/ Query Operators]] part of the MongoDB reference manual.
+The syntax for the query part of a select method is similar to that used for the '''criteria''' part of the [find method in Mongodb](http://docs.mongodb.org/manual/reference/method/db.collection.find/).
+See also the [Query Operators](http://docs.mongodb.org/manual//reference/operator/query/) part of the MongoDB reference manual.
 
 The differences are:
 
@@ -22,7 +22,7 @@ The differences are:
 
 ### Examples
 
-For the Java client here are some examples of query strings one could use. There are many more operators and examples in the [[http://docs.mongodb.org/manual//reference/operator/query/ Query Operators]] part of the manual.
+For the Java client here are some examples of query strings one could use. There are many more operators and examples in the [Query Operators](http://docs.mongodb.org/manual//reference/operator/query/) part of the manual.
 
 #### Find all the records in the database whose field contains some value
 
@@ -30,7 +30,7 @@ Return records where the hometown field is the value whoville.
 
  `String query = "~hometown":"whoville"`
 
-Note that in the above example the field could also have as a value an array that contains an element which is the string "whoville" and this query would match that as well. See [[https://docs.mongodb.com/manual/tutorial/query-arrays/#query-an-array-for-an-element MongoDB query and array for an element]].
+Note that in the above example the field could also have as a value an array that contains an element which is the string "whoville" and this query would match that as well. See [MongoDB query and array for an element](https://docs.mongodb.com/manual/tutorial/query-arrays/#query-an-array-for-an-element).
 
 #### Return all the records using a comparison operator
 
