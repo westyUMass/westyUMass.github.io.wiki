@@ -22,7 +22,7 @@ The differences are:
 
 ### Examples
 
-For the Java client here are some examples of query strings one could use. There are many more operators and examples in the [Query Operators](http://docs.mongodb.org/manual//reference/operator/query/) part of the manual.
+For the Java client here are some examples of query strings one could use. There are many more operators and examples in the [Query Operators](http://docs.mongodb.org/manual//reference/operator/query/) part of the MongoDB manual.
 
 #### Find all the records in the database whose field contains some value
 
