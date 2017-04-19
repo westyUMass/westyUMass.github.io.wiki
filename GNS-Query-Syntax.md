@@ -12,7 +12,7 @@ select methods). See [json.org](http://www.json.org) or [the JSON wikipedia entr
 
 ### Syntax
 
-The syntax for the query part of a select method is similar to that used for the '''criteria''' part of the [find method in Mongodb](http://docs.mongodb.org/manual/reference/method/db.collection.find/).
+The syntax for the query part of a select method is similar to that used for the _criteria_ part of the [find method in Mongodb](http://docs.mongodb.org/manual/reference/method/db.collection.find/).
 See also the [Query Operators](http://docs.mongodb.org/manual//reference/operator/query/) part of the MongoDB reference manual.
 
 The differences are:
