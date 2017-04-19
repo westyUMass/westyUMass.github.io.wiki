@@ -165,7 +165,7 @@ extract the results from the execution and display them.
 
 #### Additional Code
 
-    /**
+      /**
        * Create some example user records.
        */
       private static void createUserRecords() {
@@ -199,8 +199,7 @@ extract the results from the execution and display them.
 
       /**
        * Creates a query that checks for records with an ageField between age1 and age2
-       * and overlaps between a polygon
-       * specified as a closed list of polygons and a the location
+       * and overlaps between a polygon specified as a closed list of polygons and a the location
        * field in a GUID record.
        *
        * @param locationField
@@ -216,12 +215,6 @@ extract the results from the execution and display them.
         return "$and: ["
                 + "{"
                 + buildLocationsQuery(locationField, coordinates)
-                //            + "{~" + locationField + ":{"
-                //            + "$geoIntersects:{"
-                //            //+ "$geoWithin:{"
-                //            + "$geometry:"
-                //            + createGeoJSONPolygon(coordinates).toString()
-                //            + "}}},"
                 + "},"
                 + "{~" + ageField + ":{$gt:" + age1 + ", $lt:" + age2 + "}},"
                 + "{~" + prefField + ":{$eq:\"" + prefValue + "\"}}"
