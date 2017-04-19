@@ -163,4 +163,134 @@ extract the results from the execution and display them.
     System.out.println("RESULT:");
     System.out.println(jsonArray.toString(4));
 
+#### Additional Code
+
+/**
+   * Create some example user records.
+   */
+  private static void createUserRecords() {
+    Random random = new Random();
+
+    for (int i = 0; i < 30; i++) {
+      try {
+        client.execute(GNSCommand.createGUID(accountGuidEntry, "user-" + i));
+        GuidEntry userGuid = GuidUtils.getGUIDKeys("user-" + i);
+        System.out.print("+");
+        double lon = LEFT_LON + (RIGHT_LON - LEFT_LON) * random.nextDouble();
+        double lat = BOTTOM_LAT + (TOP_LAT - BOTTOM_LAT) * random.nextDouble();
+        client.execute(GNSCommand.setLocation(userGuid, lon, lat));
+        client.execute(GNSCommand.fieldUpdate(userGuid, "age", random.nextInt(40) + 20));
+
+        client.execute(GNSCommand.fieldUpdate(userGuid, "preference",
+                random.nextInt(2) == 0 ? "Long" : "Short"));
+
+      } catch (ClientException e) {
+        if (ResponseCode.CONFLICTING_GUID_EXCEPTION.equals(e.getCode())) {
+          System.out.print(".");
+        } else {
+          System.out.println("Problem creating user: " + e.getMessage());
+        }
+      } catch (IOException e) {
+        System.out.println("Problem creating user: " + e.getMessage());
+      }
+    }
+    System.out.println();
+  }
+
+  /**
+   * Creates a query that checks for records with an ageField between age1 and age2
+   * and overlaps between a polygon
+   * specified as a closed list of polygons and a the location
+   * field in a GUID record.
+   *
+   * @param locationField
+   * @param coordinates
+   * @param ageField
+   * @param age1
+   * @param age2
+   * @return
+   * @throws JSONException
+   */
+  private static String buildLocationsAgePrefQuery(String locationField, List<Point2D> coordinates,
+          String ageField, int age1, int age2, String prefField, String prefValue) throws JSONException {
+    return "$and: ["
+            + "{"
+            + buildLocationsQuery(locationField, coordinates)
+            //            + "{~" + locationField + ":{"
+            //            + "$geoIntersects:{"
+            //            //+ "$geoWithin:{"
+            //            + "$geometry:"
+            //            + createGeoJSONPolygon(coordinates).toString()
+            //            + "}}},"
+            + "},"
+            + "{~" + ageField + ":{$gt:" + age1 + ", $lt:" + age2 + "}},"
+            + "{~" + prefField + ":{$eq:\"" + prefValue + "\"}}"
+            + "]";
+  }
+
+  /**
+   * Creates a query that checks for overlaps between a polygon
+   * specified as a closed list of polygons and a the location
+   * field in a GUID record.
+   *
+   * @param locationField
+   * @param coordinates
+   * @return
+   * @throws JSONException
+   */
+  // Mongo-like query syntax:
+  //  "{\"~<locationField>\": {"
+  //          + "      $geoIntersects: {"
+  //          + "         $geometry: {"
+  //          + "            type: \"Polygon\","
+  //          + "            coordinates: [ <coordinates> ]\n"
+  //          + "         }"
+  //          + "      }"
+  //          + "   }"
+  //          + "}";
+  private static String buildLocationsQuery(String locationField, List<Point2D> coordinates) throws JSONException {
+    return "~" + locationField + ":{"
+            + "$geoIntersects:{"
+            + "$geometry:"
+            + createGeoJSONPolygon(coordinates).toString()
+            + "}"
+            + "}";
+  }
+
+  /**
+   * Creates a GeoJSON polygon from a list of coordinates.
+   * Note that GeoJSON polygons should use counter clockwise
+   * winding and that the polygon needs to be closed (first and
+   * last points the same).
+   *
+   * @param coordinates
+   * @return
+   * @throws JSONException
+   */
+  private static JSONObject createGeoJSONPolygon(List<Point2D> coordinates) throws JSONException {
+    JSONObject json = new JSONObject();
+    json.put(TYPE, POLYGON);
+    json.put(COORDINATES, createGeoJSONPolygonArray(coordinates));
+    return json;
+  }
+
+  //Note that GeoJSON polygons should use a counter clockwise
+  //winding and that the polygon needs to be closed (first and
+  //last points the same).
+  private static JSONArray createGeoJSONPolygonArray(List<Point2D> coordinates) throws JSONException {
+    JSONArray ring = new JSONArray();
+    for (int i = 0; i < coordinates.size(); i++) {
+      ring.put(i, new JSONArray(
+              Arrays.asList(coordinates.get(i).getX(), coordinates.get(i).getY())));
+    }
+    // From http://geojson.org
+    // Coordinates of a Polygon are an array of LinearRing coordinate arrays. 
+    // The first element in the array represents the exterior ring. 
+    // Any subsequent elements represent interior rings (or holes).
+    JSONArray jsonCoordinates = new JSONArray();
+    jsonCoordinates.put(0, ring);
+    return jsonCoordinates;
+  }
+}
+
  
