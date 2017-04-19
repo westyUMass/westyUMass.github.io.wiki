@@ -36,33 +36,27 @@ Note that in the above example the field could also have as a value an array tha
 
 Return records where the money field has a value greater than zero (0).
 
- `String query = "~money":{$gt:0}`
+ `"~money":{$gt:0}`
 
 #### The '''AND''' operator
 
 Return records where the money field has a value greater than zero (0) and less than 30.
 
- `String query = "~money":($gt:0,$lt:30)`
+ `"~money":($gt:0,$lt:30)`
 
-Note that there is an explicit '''$and''' operator, but usually just using a comma to separate query clauses will suffice.
+Note that there is an explicit **$and** operator, but usually just using a comma to separate query clauses will suffice.
 
 #### The '''OR''' operator
 
 Return records where the hometown field is the value whoville OR the money field has a value greater than zero (0).
 
- `String query = $or:[("~hometown":"whoville"),("~money":($gt:0))]`
+ `$or:[("~hometown":"whoville"),("~money":($gt:0)]`
 
 #### The '''NOT''' operator
 
 Return records whose money field is not less than 20 ''and importantly also records that don't have a money field''.
 
- `String query = "~money":($not:($lt:20))`
-
-#### Return all the records in the database:
-
- `String query = "";`
-
-Note: There are limits to how many records can be returned, but these haven't been verified yet.
+ `"~money":($not:($lt:20))`
 
 #### GeoJSON Query Example
 
