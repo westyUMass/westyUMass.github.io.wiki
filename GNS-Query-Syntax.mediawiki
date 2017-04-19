@@ -2,7 +2,7 @@ This page describes the general query syntax support by GNS.
 
 === Introduction ===
 
-The GNS database can be queried using a general syntax which is very similar to the syntax supported by [[http://www.mongodb.org MongoDB]] with some
+The GNS database can be queried using a general syntax which is very similar to the syntax supported by [MongoDB](http://www.mongodb.org) with some
 small differences.
 
 === Return value ===
