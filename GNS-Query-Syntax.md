@@ -2,7 +2,7 @@ This page describes the general query syntax support by GNS.
 
 ### Introduction
 
-The GNS database can be queried using a general syntax which is very similar to the syntax supported by [[http://www.mongodb.org MongoDB]] with some
+The GNS database can be queried using a general syntax which is very similar to the syntax supported by [MongoDB(http://www.mongodb.org) with some
 small differences.
 
 ### Return value
@@ -18,7 +18,7 @@ See also the [[http://docs.mongodb.org/manual//reference/operator/query/ Query O
 The differences are:
 
 * You omit the outer set of brackets.
-* Field names must be prefaced with a ~ (tilde) (''Note: this restriction might go away if we decide to write a more complex parser'')
+* Field names must be prefaced with a ~ (tilde) _Note: this restriction might go away if we decide to write a more complex parser_
 
 ### Examples
 
@@ -28,7 +28,7 @@ For the Java client here are some examples of query strings one could use. There
 
 Return records where the hometown field is the value whoville.
 
- <nowiki>String query = "~hometown":"whoville"</nowiki>
+ `String query = "~hometown":"whoville"`
 
 Note that in the above example the field could also have as a value an array that contains an element which is the string "whoville" and this query would match that as well. See [[https://docs.mongodb.com/manual/tutorial/query-arrays/#query-an-array-for-an-element MongoDB query and array for an element]].
 
@@ -36,13 +36,13 @@ Note that in the above example the field could also have as a value an array tha
 
 Return records where the money field has a value greater than zero (0).
 
- <nowiki>String query = "~money":{$gt:0}</nowiki>
+ `String query = "~money":{$gt:0}`
 
 #### The '''AND''' operator
 
 Return records where the money field has a value greater than zero (0) and less than 30.
 
- <nowiki>String query = "~money":($gt:0,$lt:30)</nowiki>
+ `String query = "~money":($gt:0,$lt:30)`
 
 Note that there is an explicit '''$and''' operator, but usually just using a comma to separate query clauses will suffice.
 
@@ -50,17 +50,17 @@ Note that there is an explicit '''$and''' operator, but usually just using a com
 
 Return records where the hometown field is the value whoville OR the money field has a value greater than zero (0).
 
- <nowiki>String query = $or:[("~hometown":"whoville"),("~money":($gt:0))]</nowiki>
+ `String query = $or:[("~hometown":"whoville"),("~money":($gt:0))]`
 
 #### The '''NOT''' operator
 
 Return records whose money field is not less than 20 ''and importantly also records that don't have a money field''.
 
- <nowiki>String query = "~money":($not:($lt:20))</nowiki>
+ `String query = "~money":($not:($lt:20))`
 
 #### Return all the records in the database:
 
- <nowiki>String query = "";</nowiki>
+ `String query = "";`
 
 Note: There are limits to how many records can be returned, but these haven't been verified yet.
 
