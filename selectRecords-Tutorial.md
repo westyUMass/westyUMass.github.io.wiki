@@ -18,7 +18,9 @@ This will generate some output which we will annotate below.
 
     +++++++++++++++++++++++++++ <- this indicates that we are creating "user" records
 
-This is the query that we are using in the selectRecords call:
+Next you will see the query that we are using in the selectRecords call.
+The query is looking for records that intersect with a polygon and
+have the values specified for the "age" and "preference" fields.
 
     QUERY:
     {"$and": [
