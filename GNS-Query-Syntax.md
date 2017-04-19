@@ -8,7 +8,7 @@ small differences.
 ### Return value
 
 The results of the query are returned as a JSON formatted array containing JSON Objects (or GUIDs for the older
-select methods). See json.org(http://www.json.org) or [the JSON wikipedia entry](http://en.wikipedia.org/wiki/JSON) for details on JSON.
+select methods). See [json.org](http://www.json.org) or [the JSON wikipedia entry](http://en.wikipedia.org/wiki/JSON) for details on JSON.
 
 ### Syntax
 
