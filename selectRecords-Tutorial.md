@@ -177,7 +177,7 @@ The syntax differs though because in our case it is just a list of field names.
 
 The createUserRecords method below creates subguid records that contain attributes we can search on.
 The convention in the GNS is that we have "top-level" GUID records which we
-call "account" GUID records. Using an account GUID records you can create
+call account GUID records. Using an account GUID records you can create
 additional GUID records which we call subguid records using the [createGUID method](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/client/GNSCommand.java#L674).
 We also see the [setLocation](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/client/GNSCommand.java#L1905) and [fieldUpdate](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/client/GNSCommand.java#L246) methods used to create attribute fields that we can search on.
 
