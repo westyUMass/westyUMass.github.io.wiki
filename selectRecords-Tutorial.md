@@ -129,7 +129,7 @@ _GUID field that is the GUID of the record.
     ]
 
 ### Code Example
-The full code for this example can be found in edu.umass.cs.gnsclient.examples.SelectRecordsExample, but we'll be including snippets below. Here is the first part of the main method including some inline documentation:
+The full code for this example can be found in edu.umass.cs.gnsclient.examples.SelectRecordsExample, but we will be including snippets below. Here is the first part of the main method including some inline documentation:
 
     // Create the client
     client = new GNSClient();
@@ -144,6 +144,9 @@ This is a typical pattern of use for the GNSClient, especially in simple example
 
 The next step we did above is adding some "user" records to the database that contain attributes we can search on. We'll
 show that in more detail later on.
+
+Finally, below we create the query string, display it, create the selectRecords command, invoke it,
+extract the results from the execution and display them.
 
     // Create the query string
     String query = buildLocationsAgePrefQuery(GNSProtocol.LOCATION_FIELD_NAME.toString(), AREA_EXTENT,
