@@ -2,6 +2,12 @@
 This tutorial covers using the [selectRecords client method](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/client/GNSCommand.java#L1632) to retrieve records from the GNS. selectRecords returns guid records that match the a query. The query format is very similar to the
 format used by the [mongoDB find method](https://docs.mongodb.com/manual/reference/method/db.collection.find/#db.collection.find). For more details on the query syntax see [[GNS Query Syntax|GNS-Query-Syntax]].
 
+### Running the Example
+
+First off we will run the example code. If you are not familiar with running the GNS server and clients you should review [GNS Getting Started](https://mobilityfirst.github.io/documentation/) before proceeding.
+
+`bin/gpServer.sh start all`
+
 ### Code Example
 The full code for this example can be found in edu.umass.cs.gnsclient.examples.SelectRecordsExample, but we'll be including snippets below. Here is the first part of the main method including some inline documentation:
 
