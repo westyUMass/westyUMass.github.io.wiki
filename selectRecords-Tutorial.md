@@ -1,6 +1,6 @@
 ### Introduction
-This tutorial covers using the [selectRecords client method](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/client/GNSCommand.java#L1632) to retrieve records from the GNS. selectRecords returns guid records that match the a query. The query format is very similar to the
-format used by the [mongoDB find method](https://docs.mongodb.com/manual/reference/method/db.collection.find/#db.collection.find). For more details on the query syntax see [[GNS Query Syntax|GNS-Query-Syntax]].
+This tutorial covers using the [selectRecords client method](https://github.com/MobilityFirst/GNS/blob/master/src/edu/umass/cs/gnsclient/client/GNSCommand.java#L1632) to retrieve records from the GNS. selectRecords returns guid records that match a query. The query format is very similar to the
+format used by the [mongoDB find method](https://docs.mongodb.com/manual/reference/method/db.collection.find/#db.collection.find). For more details on the query syntax including differences from mongoDB see [[GNS Query Syntax|GNS-Query-Syntax]].
 
 ### Running the Example
 
@@ -20,7 +20,9 @@ This will generate some output which we will annotate below.
 
 Next you will see the query that we are using in the selectRecords call.
 The query is looking for records that intersect with a polygon and
-have the values specified for the "age" and "preference" fields.
+have the values specified for the "age" and "preference" fields. Note that
+it looks a lot like a mongoDB query, except that the field names are prefixed 
+with a tilde("~").
 
     QUERY:
     {"$and": [
@@ -162,6 +164,11 @@ extract the results from the execution and display them.
     JSONArray jsonArray = client.execute(command).getResultJSONArray();
     System.out.println("RESULT:");
     System.out.println(jsonArray.toString(4));
+
+Notice that the selectRecords method has a third argument. This is a list of fields that should be
+included in the records that are returned. This is similar in semantics to the "projection" argument of the
+[mongoDB find method](https://docs.mongodb.com/manual/reference/method/db.collection.find/#db.collection.find). 
+The syntax differs though because in our case it is just a list of field names.
 
 #### Additional Code
 
