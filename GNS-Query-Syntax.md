@@ -38,7 +38,7 @@ Return records where the money field has a value greater than zero (0).
 
  `"~money":{$gt:0}`
 
-#### The '''AND''' operator
+#### The AND operator
 
 Return records where the money field has a value greater than zero (0) and less than 30.
 
@@ -46,21 +46,21 @@ Return records where the money field has a value greater than zero (0) and less 
 
 Note that there is an explicit **$and** operator, but usually just using a comma to separate query clauses will suffice.
 
-#### The '''OR''' operator
+#### The OR operator
 
 Return records where the hometown field is the value whoville OR the money field has a value greater than zero (0).
 
  `$or:[("~hometown":"whoville"),("~money":($gt:0)]`
 
-#### The '''NOT''' operator
+#### The NOT operator
 
-Return records whose money field is not less than 20 ''and importantly also records that don't have a money field''.
+Return records whose money field is not less than 20 _and importantly also records that don't have a money field_.
 
  `"~money":($not:($lt:20))`
 
 #### GeoJSON Query Example
 
-Given records in the GNS that contains the ''geoLocationCurrent'' field as a GeoJSON point like the one below:
+Given records in the GNS that contains the _geoLocationCurrent_ field as a GeoJSON point like the one below:
 
     {
       "occupation": "hospital administrator",
