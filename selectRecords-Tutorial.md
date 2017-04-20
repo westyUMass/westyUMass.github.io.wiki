@@ -167,7 +167,7 @@ extract the results from the execution and display them.
     System.out.println("RESULT:");
     System.out.println(jsonArray.toString(4));
 
-We will show more details about the all-important buildLocationsAgePrefQuery method below.
+We will show more details about the all-important **buildLocationsAgePrefQuery** method below.
 
 Notice that the selectRecords method has a third argument. This is a list of fields that should be
 included in the records that are returned. This is similar in semantics to the "projection" argument of the
