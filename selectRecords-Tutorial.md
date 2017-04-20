@@ -59,7 +59,7 @@ optional.
         {"~preference": {"$eq": "Long"}}
     ]}
 
-Below is the result of the query return by the selectRecord call. 
+Below is the result of the query returned by the selectRecord call. 
 You will notice that it returns 
 the result as a JSON array of JSON objects which contain the fields
 in our GUID records. In addition to the usual
