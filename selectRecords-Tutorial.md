@@ -217,15 +217,18 @@ We also see the [setLocation](https://github.com/MobilityFirst/GNS/blob/master/s
 The buildLocationsAgePrefQuery method and the methods following it below create a query string using the mongoDB-like syntax described in [[GNS Query Syntax|GNS-Query-Syntax]]. 
 
       /**
-       * Creates a query that checks for records with an ageField between age1 and age2
-       * and overlaps between a polygon specified as a closed list of polygons and a the location
-       * field in a GUID record.
+       * Creates a query that checks for records with a {@code ageField} 
+       * between age1 and age2, a {@code prefField} field that equals prefValue
+       * and that overlap the polygon specified as a closed list of polygons and 
+       * the {@code locationField} in a GUID record.
        *
        * @param locationField
        * @param coordinates
        * @param ageField
        * @param age1
        * @param age2
+       * @param prefField
+       * @param prefValue
        * @return
        * @throws JSONException
        */
