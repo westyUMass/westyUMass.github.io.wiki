@@ -142,13 +142,12 @@ The full code for this example can be found in [edu.umass.cs.gnsclient.examples.
     client.execute(GNSCommand.createAccount(accountAlias));
     accountGuidEntry = GuidUtils.getGUIDKeys(accountAlias);
    
-This is a typical pattern of use for the GNSClient, especially in simple examples. First we create the GNSClient instance, then we invoke the createAccount method with a string that is the name of the GUID record we want to create. Then we retrieve the record that createAccount made that contains the public/private keys, guid and name of the record.
+This is a typical pattern of use for the GNSClient, especially in simple examples. First we create the GNSClient instance, then we invoke the createAccount method with a string that is the name of the GUID record we want to create. Then we retrieve the a GuidEntry instance that createAccount made that contains the public/private keys, guid and name of the record.
 
     // Next we create some fake user records as subguids
     createUserRecords();
 
-The next step we did above is adding some "user" records to the database that contain attributes we can search on. We'll
-show that in more detail later on.
+The next step we did immediately above is adding some "user" records to the database that contain attributes we can search on. We'll show that in more detail later on.
 
 Finally, below we create the query string, display it, create the selectRecords command, invoke it,
 extract the results from the execution and display them.
